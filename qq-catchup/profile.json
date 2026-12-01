@@ -1,0 +1,10 @@
+{
+  "base_url": "http://127.0.0.1:40653",
+  "security_path": "C:\\Users\\86153\\Documents\\Codex\\2026-12-01\\telegram\\work\\qce\\profile\\.qq-chat-exporter\\security.json",
+  "group_list_path": "C:\\Users\\86153\\Desktop\\QQ群聊清单.txt",
+  "work_dir": "C:\\Users\\86153\\Documents\\Codex\\2026-12-01\\telegram\\work\\qce\\reading-packs",
+  "launcher_path": "C:\\Users\\86153\\Documents\\Codex\\2026-12-01\\telegram\\work\\qce\\launch_qce.py",
+  "login_qr_path": "C:\\Users\\86153\\Documents\\Codex\\2026-12-01\\telegram\\work\\qce\\app\\NapCat-QCE-Windows-x64\\cache\\qrcode.png",
+  "launch_record_path": "C:\\Users\\86153\\Documents\\Codex\\2026-12-01\\telegram\\work\\qce\\launch-record.json",
+  "timezone": "Asia/Shanghai"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "WPS 本地图片补传"
+  short_description: "修复 Markdown 导入 WPS 智能文档后的本地图片上传失败"
+  default_prompt: "Use $wps-local-image-reupload to restore failed local images in this WPS Smart Document from the source Markdown."

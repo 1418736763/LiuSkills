@@ -1,0 +1,4 @@
+interface:
+  display_name: "QQ 群聊摘要"
+  short_description: "通过本地 QCE 按群号清单读取当天的消息并直接总结"
+  default_prompt: "使用 $qq-catchup 读取我的 QQ 群聊清单中当天零点到现在的消息并总结。"

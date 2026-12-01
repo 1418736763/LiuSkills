@@ -1,0 +1,4 @@
+interface:
+  display_name: "语雀转 WPS 智能文档"
+  short_description: "将语雀全文迁移至 WPS 智能文档，保留可编辑结构并核验图片与章节"
+  default_prompt: "使用 $yuque-to-wps，将我提供的语雀文档全文迁移到指定 WPS 智能文档，保留排版、可编辑内容和图片，并完成核验。"

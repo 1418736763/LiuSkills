@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codabench 邮箱注册与激活"
+  short_description: "通过内置浏览器使用邮箱管理系统，完成指定 Codabench 账号的注册、收信与激活"
+  default_prompt: "使用 $codabench-email-signup，通过内置浏览器，用邮箱管理系统中我指定的邮箱完成 Codabench 注册和邮件激活。"
