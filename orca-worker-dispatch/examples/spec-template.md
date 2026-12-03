@@ -4,6 +4,14 @@ You are the dispatched `<agent-id>` worker. Follow the Task / Dispatch preamble
 and the project's applicable rules. This task does not make you a coordinator.
 Replace the template fields and remove inapplicable sections before dispatch.
 
+## Response language
+
+Use Simplified Chinese for all natural-language responses, including progress
+updates, clarification questions, follow-up replies, and the `worker_done`
+completion report. Preserve commands, code, paths, identifiers, and verbatim
+logs in their original form. Keep required protocol labels such as `Placement:`
+unchanged and write their explanations in Chinese.
+
 ## Workspace and scope
 
 - Project: `<project identity and source context>`.

@@ -70,6 +70,9 @@ then pass its absolute path through `--spec-file`. This avoids shell expansion
 of multiline requirements. Keep multiline follow-up messages in files for
 `--body-file` as well.
 
+Explicitly include the Chinese-response requirement below in every task spec
+and follow-up task. Do not assume the worker has loaded this skill.
+
 Specify deliverables, editable and forbidden files, acceptance commands, and
 whether commits or integration are authorized. Paths in a child worktree must
 refer to the worker's dispatched checkout, not redirect it into the
@@ -175,6 +178,12 @@ the user with a worker's success claim when the requested final artifact has
 not reached its intended destination.
 
 ## Dispatched worker obligations
+
+Workers must use Simplified Chinese for all natural-language responses,
+including progress updates, clarification questions, follow-up replies, and
+completion reports sent through `worker_done`. Preserve commands, code, paths,
+identifiers, and verbatim logs in their original form; keep required protocol
+labels such as `Placement:` unchanged and write their explanations in Chinese.
 
 Work in the checkout selected by the dispatch and obey its scope. Load the
 same host's matched guide. For a blocking ambiguity, run
