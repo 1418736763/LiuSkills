@@ -1,4 +1,4 @@
 interface:
   display_name: "Codabench 自动提交评估"
   short_description: "按数据集核对并提交 Codabench 结果包、取分归档与续跑"
-  default_prompt: "使用 $codabench-submit-eval 按 DanceTrack、SportsMOT 或指定数据集的规则提交现有结果包，等待评测、记录官网指标并清理额外详情页。"
+  default_prompt: "使用 $codabench-submit-eval 按 DanceTrack、SportsMOT 或指定数据集的规则提交现有结果包，等待评测、保存完整记录，并在评估结束后关闭内置浏览器全部页面。"
