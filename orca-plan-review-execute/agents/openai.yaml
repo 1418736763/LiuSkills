@@ -1,0 +1,3 @@
+interface:
+  display_name: "Orca 方案讨论与分级执行"
+  short_description: "适配 Orca 各类主控 Agent，通过指定调度技能先评审后执行"
