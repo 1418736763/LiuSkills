@@ -1,1 +1,2 @@
 orca-plan-review-execute/** -text whitespace=cr-at-eol
+main-agent-codex-workers/** -text whitespace=cr-at-eol

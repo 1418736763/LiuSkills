@@ -1,0 +1,3 @@
+interface:
+  display_name: "主 Agent 与 Codex 杂活助手"
+  short_description: "主 Agent 负责方案与实现，仅把确定且可核验的机械性杂活交给 Codex"
