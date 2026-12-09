@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "hash_algorithm": "SHA256",
+  "content_hash_format": "Sort relative paths in ascending Unicode code point order, use / separators, concatenate UTF-8 (path + NUL + lowercase file SHA256 + LF) for each file, then SHA256 the concatenated bytes.",
+  "skills": [
+    {
+      "name": "orca-plan-review-execute",
+      "source_agent": "Codex",
+      "source_path": "C:/Users/86153/.codex/skills/orca-plan-review-execute",
+      "target_path": "orca-plan-review-execute",
+      "file_count": 2,
+      "content_sha256": "e9c3fcc8648e5b5363dc56e9732d2724d38d51297123a94b819a7eda929db1e7",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size_bytes": 9127,
+          "sha256": "8af2f40d5224da87c60153d86dbf34ba72f4989cdda5dfa54777df9ab51a7f09"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "size_bytes": 164,
+          "sha256": "bc372658a9155b810f6af4e208e01e81318b964a6aa272735d964aadfee073f5"
+        }
+      ]
+    }
+  ]
+}
