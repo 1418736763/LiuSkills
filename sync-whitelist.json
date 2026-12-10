@@ -92,6 +92,26 @@
           "sha256": "011cb5405a5d740c8f542f8a1fb6723f429d685f3c1e5be2964f0732df26d49e"
         }
       ]
+    },
+    {
+      "name": "mot-innovation-loop",
+      "source_agent": "Codex",
+      "source_path": "C:/Users/86153/.codex/skills/mot-innovation-loop",
+      "target_path": "mot-innovation-loop",
+      "file_count": 2,
+      "content_sha256": "c7e098b347471a837bb4258b52a71dc73bacc75ad1bfc716a04ebdd8ce5f5b63",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size_bytes": 3296,
+          "sha256": "cfaf23d2b4c11db8edf25a19d6aaee92dd5cdddc844b7ab14422aaa5d72337b7"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "size_bytes": 175,
+          "sha256": "d2446ec071bb4cfb33dd165450b21e0e4e8a598c1fddfde497c54f4c4a578a02"
+        }
+      ]
     }
   ]
 }

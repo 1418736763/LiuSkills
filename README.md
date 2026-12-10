@@ -10,8 +10,9 @@
 | `main-agent-codex-workers` | Codex | `C:/Users/86153/.skills-manager/skills/main-agent-codex-workers` | `main-agent-codex-workers` |
 | `banana-image` | Codex | `C:/Users/86153/.codex/skills/banana-image` | `banana-image` |
 | `gpt-image` | Codex | `C:/Users/86153/.codex/skills/gpt-image` | `gpt-image` |
+| `mot-innovation-loop` | Codex | `C:/Users/86153/.codex/skills/mot-innovation-loop` | `mot-innovation-loop` |
 
-当前白名单登记 4 项技能、共 10 个文件。每项技能的整体内容 SHA256：
+当前白名单登记 5 项技能、共 12 个文件。每项技能的整体内容 SHA256：
 
 | 技能名称 | 文件数 | 内容 SHA256 |
 | --- | --- | --- |
@@ -19,6 +20,7 @@
 | `main-agent-codex-workers` | 2 | `06ab116a3ef62f8404388a6387c74b26cec000273748f4c8434008ac3eace4d5` |
 | `banana-image` | 3 | `2c66d6813057e356302982e771faccc135c861276f2816431523181de39bd75a` |
 | `gpt-image` | 3 | `d1707753149778d2d0e4b90df82a02fe7ce1f8e5614554f6bc81628b499299f7` |
+| `mot-innovation-loop` | 2 | `c7e098b347471a837bb4258b52a71dc73bacc75ad1bfc716a04ebdd8ce5f5b63` |
 
 逐文件 SHA256 和字节数记录在白名单的 `skills[].files`。同步按来源文件的原始字节复制，并保留目标独有文件及存在人工修改的原版本；冲突、排除项和未删除的旧备份应在同步报告中单独说明。本次新增的两个技能各排除 `scripts/__pycache__/generate.cpython-314.pyc`（Python 缓存），每项同步 `SKILL.md`、`agents/openai.yaml` 和 `scripts/generate.py`；没有链接、冲突或目标独有文件。
 
@@ -41,6 +43,10 @@
 
 提示词读取行为：两份脚本的 `read_prompt` 均以 `utf-8-sig` 和 `newline=""` 读取，移除可选 UTF-8 BOM，保留提示词首尾空白及原始换行；仅用 `prompt.strip()` 判断并拒绝全空白输入，返回未经裁剪的提示词。源文档中的无凭据占位符赋值示例和公开站点说明原样保留；不备份实际环境配置或凭据。本次同步没有运行脚本、生图或调用付费 API。
 
+## MOT 创新快速迭代
+
+`mot-innovation-loop` 用于实现有依据的算法候选，按任务约定完成多数据集对照验证并持续迭代，达标后按授权开展最终评测。数据集、基线、指标和有效性门槛由当前任务及项目约定，不绑定创新点编号或特定研究阶段；技能正文按来源原样备份。
+
 ## 哈希复算
 
 相对路径使用 `/`，按 Unicode 码点升序排序。每个文件生成 `相对路径 + NUL + 小写文件 SHA256 + LF`，将所有记录编码为 UTF-8 并拼接，对拼接后的字节计算 SHA256；NUL 为单字节 `0x00`，LF 为单字节 `0x0a`。清单包含本次实际同步的技能文件，白名单和本 README 作为登记文件单独保存。
@@ -53,7 +59,7 @@ import hashlib
 import json
 
 registry = json.loads(Path("sync-whitelist.json").read_text(encoding="utf-8"))
-required = {"orca-plan-review-execute", "main-agent-codex-workers", "banana-image", "gpt-image"}
+required = {"orca-plan-review-execute", "main-agent-codex-workers", "banana-image", "gpt-image", "mot-innovation-loop"}
 assert required <= {skill["name"] for skill in registry["skills"]}
 for skill in registry["skills"]:
     root = Path(skill["target_path"])

@@ -2,3 +2,4 @@ orca-plan-review-execute/** -text whitespace=cr-at-eol
 main-agent-codex-workers/** -text whitespace=cr-at-eol
 banana-image/** -text whitespace=cr-at-eol
 gpt-image/** -text whitespace=cr-at-eol
+mot-innovation-loop/** -text whitespace=cr-at-eol

@@ -1,0 +1,3 @@
+interface:
+  display_name: "MOT 创新快速迭代"
+  short_description: "快速实现算法改进，按任务约定完成多数据集验证、持续迭代与最终评测"
