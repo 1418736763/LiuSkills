@@ -42,6 +42,56 @@
           "sha256": "e463b454003562b9e4446a6eaa6a4ac1824a28cc5ec1909bb32814d5082ea56a"
         }
       ]
+    },
+    {
+      "name": "banana-image",
+      "source_agent": "Codex",
+      "source_path": "C:/Users/86153/.codex/skills/banana-image",
+      "target_path": "banana-image",
+      "file_count": 3,
+      "content_sha256": "46e0b0a52c501a8ae1e5165ebb9f3663841a35d603b0fcd3b56b3deb19afbc91",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size_bytes": 7839,
+          "sha256": "6b572f13179cab9ec18e31d3c792d693e6b6d12677f32d329d7866a37f1e765f"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "size_bytes": 329,
+          "sha256": "2998a7bc9474dbc0afb72c20effe0b31994c83f81ac927f2929f95bd46aea42d"
+        },
+        {
+          "path": "scripts/generate.py",
+          "size_bytes": 11597,
+          "sha256": "c4a1db11f77bf4839146946543534dd99ab2c074dd02975ebeea92f55d3a7cd4"
+        }
+      ]
+    },
+    {
+      "name": "gpt-image",
+      "source_agent": "Codex",
+      "source_path": "C:/Users/86153/.codex/skills/gpt-image",
+      "target_path": "gpt-image",
+      "file_count": 3,
+      "content_sha256": "42fdd3a50d70cc6885da5eceffc942218c265032b953cd569b07a53a551f6b95",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size_bytes": 6941,
+          "sha256": "c603004f84d4720e5bfdaf2953643c662536580f33dd511865be3a1ff0c86ad5"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "size_bytes": 315,
+          "sha256": "586217b090fb78a2d41cb81c680eb3722b6a1e8199585eaf7dd234867245a6e3"
+        },
+        {
+          "path": "scripts/generate.py",
+          "size_bytes": 11103,
+          "sha256": "92c168db8b402044ea1389015e5669d6455246ac09bc1bd0332399c1bd9c8a78"
+        }
+      ]
     }
   ]
 }

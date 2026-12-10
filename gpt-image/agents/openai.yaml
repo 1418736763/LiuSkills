@@ -1,0 +1,7 @@
+interface:
+  display_name: "GPT 生图"
+  short_description: "手动调用后由 agent 拟定画面，先选参数再使用 GPT 中转站生成图片"
+  default_prompt: "使用 $gpt-image，根据当前需求拟定画面并列出参数，等我选择后再生成。"
+
+policy:
+  allow_implicit_invocation: false
