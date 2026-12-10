@@ -7,7 +7,7 @@
 | 技能名称 | 来源 Agent | 原始路径 | 目标相对路径 |
 | --- | --- | --- | --- |
 | `orca-plan-review-execute` | Codex | `C:/Users/86153/.codex/skills/orca-plan-review-execute` | `orca-plan-review-execute` |
-| `main-agent-codex-workers` | Codex | `C:/Users/86153/.codex/skills/main-agent-codex-workers` | `main-agent-codex-workers` |
+| `main-agent-codex-workers` | Codex | `C:/Users/86153/.skills-manager/skills/main-agent-codex-workers` | `main-agent-codex-workers` |
 | `banana-image` | Codex | `C:/Users/86153/.codex/skills/banana-image` | `banana-image` |
 | `gpt-image` | Codex | `C:/Users/86153/.codex/skills/gpt-image` | `gpt-image` |
 
@@ -16,11 +16,17 @@
 | 技能名称 | 文件数 | 内容 SHA256 |
 | --- | --- | --- |
 | `orca-plan-review-execute` | 2 | `e9c3fcc8648e5b5363dc56e9732d2724d38d51297123a94b819a7eda929db1e7` |
-| `main-agent-codex-workers` | 2 | `e1b38e2f52d2e4f0cccc53dc6913db09055933b70a275463f590cd9e71155ae7` |
+| `main-agent-codex-workers` | 2 | `1092eae0b9363d0f4e5e2784a73edc0dcdc236a67593eae01f6aa7b3c9836790` |
 | `banana-image` | 3 | `2c66d6813057e356302982e771faccc135c861276f2816431523181de39bd75a` |
 | `gpt-image` | 3 | `d1707753149778d2d0e4b90df82a02fe7ce1f8e5614554f6bc81628b499299f7` |
 
 逐文件 SHA256 和字节数记录在白名单的 `skills[].files`。同步按来源文件的原始字节复制，并保留目标独有文件及存在人工修改的原版本；冲突、排除项和未删除的旧备份应在同步报告中单独说明。本次新增的两个技能各排除 `scripts/__pycache__/generate.cpython-314.pyc`（Python 缓存），每项同步 `SKILL.md`、`agents/openai.yaml` 和 `scripts/generate.py`；没有链接、冲突或目标独有文件。
+
+## 主 Agent 与 Codex worker
+
+`main-agent-codex-workers` 的实际来源由 Skills Manager 管理；`C:/Users/86153/.codex/skills/main-agent-codex-workers` 是指向表中源目录的 Junction。备份直接读取该 Skills Manager 源目录。
+
+主 agent 负责方案、实现、诊断、关键决策与验收，可直接启动多个同级 worker 并行处理独立杂活，所有 worker 固定使用 `--agent codex --model gpt-6.1-sol --effort high`。任何 worker 都不得嵌套派工；需要独立监视时由主 agent 启动同级监视 worker，并直接接收汇报。所有 worker 的进度、异常反馈和最终汇报使用中文，主 agent 须在每次派工提示中明确要求；代码、命令、路径和原始日志保留原文。
 
 ## 生图技能调用行为
 
