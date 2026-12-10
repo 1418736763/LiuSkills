@@ -99,8 +99,9 @@ def output_dir(value=None):
 
 
 def read_prompt(path):
-    prompt = Path(path).read_text(encoding="utf-8-sig").strip()
-    if not prompt:
+    with Path(path).open(encoding="utf-8-sig", newline="") as stream:
+        prompt = stream.read()
+    if not prompt.strip():
         raise Failure("input", "Prompt file is empty.")
     return prompt
 

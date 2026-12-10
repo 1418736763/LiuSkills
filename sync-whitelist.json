@@ -49,7 +49,7 @@
       "source_path": "C:/Users/86153/.codex/skills/banana-image",
       "target_path": "banana-image",
       "file_count": 3,
-      "content_sha256": "46e0b0a52c501a8ae1e5165ebb9f3663841a35d603b0fcd3b56b3deb19afbc91",
+      "content_sha256": "2c66d6813057e356302982e771faccc135c861276f2816431523181de39bd75a",
       "files": [
         {
           "path": "SKILL.md",
@@ -63,8 +63,8 @@
         },
         {
           "path": "scripts/generate.py",
-          "size_bytes": 11597,
-          "sha256": "c4a1db11f77bf4839146946543534dd99ab2c074dd02975ebeea92f55d3a7cd4"
+          "size_bytes": 11642,
+          "sha256": "b158bc9d10934cb7c0de996e6d885ff198e1ae1e64277c999c3e2683faefc9c8"
         }
       ]
     },
@@ -74,7 +74,7 @@
       "source_path": "C:/Users/86153/.codex/skills/gpt-image",
       "target_path": "gpt-image",
       "file_count": 3,
-      "content_sha256": "42fdd3a50d70cc6885da5eceffc942218c265032b953cd569b07a53a551f6b95",
+      "content_sha256": "d1707753149778d2d0e4b90df82a02fe7ce1f8e5614554f6bc81628b499299f7",
       "files": [
         {
           "path": "SKILL.md",
@@ -88,8 +88,8 @@
         },
         {
           "path": "scripts/generate.py",
-          "size_bytes": 11103,
-          "sha256": "92c168db8b402044ea1389015e5669d6455246ac09bc1bd0332399c1bd9c8a78"
+          "size_bytes": 11148,
+          "sha256": "011cb5405a5d740c8f542f8a1fb6723f429d685f3c1e5be2964f0732df26d49e"
         }
       ]
     }
