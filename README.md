@@ -16,7 +16,7 @@
 | 技能名称 | 文件数 | 内容 SHA256 |
 | --- | --- | --- |
 | `orca-plan-review-execute` | 2 | `e9c3fcc8648e5b5363dc56e9732d2724d38d51297123a94b819a7eda929db1e7` |
-| `main-agent-codex-workers` | 2 | `1092eae0b9363d0f4e5e2784a73edc0dcdc236a67593eae01f6aa7b3c9836790` |
+| `main-agent-codex-workers` | 2 | `06ab116a3ef62f8404388a6387c74b26cec000273748f4c8434008ac3eace4d5` |
 | `banana-image` | 3 | `2c66d6813057e356302982e771faccc135c861276f2816431523181de39bd75a` |
 | `gpt-image` | 3 | `d1707753149778d2d0e4b90df82a02fe7ce1f8e5614554f6bc81628b499299f7` |
 
@@ -26,7 +26,9 @@
 
 `main-agent-codex-workers` 的实际来源由 Skills Manager 管理；`C:/Users/86153/.codex/skills/main-agent-codex-workers` 是指向表中源目录的 Junction。备份直接读取该 Skills Manager 源目录。
 
-主 agent 负责方案、实现、诊断、关键决策与验收，可直接启动多个同级 worker 并行处理独立杂活，所有 worker 固定使用 `--agent codex --model gpt-6.1-sol --effort high`。任何 worker 都不得嵌套派工；需要独立监视时由主 agent 启动同级监视 worker，并直接接收汇报。所有 worker 的进度、异常反馈和最终汇报使用中文，主 agent 须在每次派工提示中明确要求；代码、命令、路径和原始日志保留原文。
+主 agent 负责方案、实现、诊断、决策与验收，可直接启动多个 worker 并行处理独立杂活；有依赖的任务按顺序派发，输出路径不得冲突。固定使用 `--agent codex --model gpt-6.1-sol --effort high`。Worker 自行负责执行、等待、状态检查和结果收集，主 agent 核验结果后再采用。
+
+**所有 worker 必须用中文回答**，包括进度、异常反馈和最终汇报；主 agent 每次派工都须明确要求。代码、命令、路径、标识符和引用的原始日志保留原文。
 
 ## 生图技能调用行为
 

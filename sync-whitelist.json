@@ -29,12 +29,12 @@
       "source_path": "C:/Users/86153/.skills-manager/skills/main-agent-codex-workers",
       "target_path": "main-agent-codex-workers",
       "file_count": 2,
-      "content_sha256": "1092eae0b9363d0f4e5e2784a73edc0dcdc236a67593eae01f6aa7b3c9836790",
+      "content_sha256": "06ab116a3ef62f8404388a6387c74b26cec000273748f4c8434008ac3eace4d5",
       "files": [
         {
           "path": "SKILL.md",
-          "size_bytes": 2694,
-          "sha256": "e8f15cf4eb86418a9528c8597c2ce10f7b809949684488ccc4e92a4d0953eda0"
+          "size_bytes": 1484,
+          "sha256": "832b131783328a3182f29bc26bc7b76bcd142556f4702cf460270cdfd3e1ab84"
         },
         {
           "path": "agents/openai.yaml",
