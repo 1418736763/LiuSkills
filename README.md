@@ -11,8 +11,9 @@
 | `banana-image` | Codex | `C:/Users/86153/.codex/skills/banana-image` | `banana-image` |
 | `gpt-image` | Codex | `C:/Users/86153/.codex/skills/gpt-image` | `gpt-image` |
 | `mot-innovation-loop` | Codex | `C:/Users/86153/.codex/skills/mot-innovation-loop` | `mot-innovation-loop` |
+| `codabench-submit-eval` | Codex | `C:/Users/86153/.skills-manager/skills/codabench-submit-eval` | `codabench-submit-eval` |
 
-当前白名单登记 5 项技能、共 12 个文件。每项技能的整体内容 SHA256：
+当前白名单登记 6 项技能、共 29 个文件。每项技能的整体内容 SHA256：
 
 | 技能名称 | 文件数 | 内容 SHA256 |
 | --- | --- | --- |
@@ -21,6 +22,7 @@
 | `banana-image` | 3 | `2c66d6813057e356302982e771faccc135c861276f2816431523181de39bd75a` |
 | `gpt-image` | 3 | `d1707753149778d2d0e4b90df82a02fe7ce1f8e5614554f6bc81628b499299f7` |
 | `mot-innovation-loop` | 2 | `c7e098b347471a837bb4258b52a71dc73bacc75ad1bfc716a04ebdd8ce5f5b63` |
+| `codabench-submit-eval` | 17 | `d88ed6da25561250b613a8f6e3451be3f70c2d960346ce940c6ba09f6242146f` |
 
 逐文件 SHA256 和字节数记录在白名单的 `skills[].files`。同步按来源文件的原始字节复制，并保留目标独有文件及存在人工修改的原版本；冲突、排除项和未删除的旧备份应在同步报告中单独说明。本次新增的两个技能各排除 `scripts/__pycache__/generate.cpython-314.pyc`（Python 缓存），每项同步 `SKILL.md`、`agents/openai.yaml` 和 `scripts/generate.py`；没有链接、冲突或目标独有文件。
 
@@ -47,6 +49,12 @@
 
 `mot-innovation-loop` 用于实现有依据的算法候选，按任务约定完成多数据集对照验证并持续迭代，达标后按授权开展最终评测。数据集、基线、指标和有效性门槛由当前任务及项目约定，不绑定创新点编号或特定研究阶段；技能正文按来源原样备份。
 
+## Codabench 提交与评估
+
+`codabench-submit-eval` 是由 Skills Manager 管理的 Codex 技能，用于提交测试包、跟踪评估、验证评分并保存内部账本。主 Agent 只交测试包，评估子 Agent 使用 `gpt-6.1-sol`、`med` 独立执行且不再次委派；子 Agent 在首个工具前、阶段变化时用自然语言 `commentary` 直接说明进度，持续工作或排队不超过 60 秒更新一次，`final` 只交付每包结果。
+
+DanceTrack 首次填写登录凭据前先读取外置 `评估账号.txt` 并排除总额度已满账号；任意阶段页面确认总额度已满均须写回登记并回读验证，每日额度不可误标为总额度，真实待处理旧编号仍可继续取分。所有比赛的 `pages-tab` 禁止访问。本项同步 17 个必要文件，排除 4 个 Python 缓存文件；真实账号、凭据和评估产物不属于备份内容。
+
 ## 哈希复算
 
 相对路径使用 `/`，按 Unicode 码点升序排序。每个文件生成 `相对路径 + NUL + 小写文件 SHA256 + LF`，将所有记录编码为 UTF-8 并拼接，对拼接后的字节计算 SHA256；NUL 为单字节 `0x00`，LF 为单字节 `0x0a`。清单包含本次实际同步的技能文件，白名单和本 README 作为登记文件单独保存。
@@ -59,7 +67,7 @@ import hashlib
 import json
 
 registry = json.loads(Path("sync-whitelist.json").read_text(encoding="utf-8"))
-required = {"orca-plan-review-execute", "main-agent-codex-workers", "banana-image", "gpt-image", "mot-innovation-loop"}
+required = {"orca-plan-review-execute", "main-agent-codex-workers", "banana-image", "gpt-image", "mot-innovation-loop", "codabench-submit-eval"}
 assert required <= {skill["name"] for skill in registry["skills"]}
 for skill in registry["skills"]:
     root = Path(skill["target_path"])
@@ -79,4 +87,4 @@ for skill in registry["skills"]:
     print(skill["name"], overall)
 ```
 
-登记不包含每次运行的时间戳；来源、内容和登记均未变化时保持文件不动。技能目录在 `.gitattributes` 中关闭 Git 文本换行转换；提交前应核验暂存区中技能文件的原始字节与清单一致，确保备份哈希可复核。
+登记不包含每次运行的时间戳；来源、内容和登记均未变化时保持文件不动。原有白名单技能在根 `.gitattributes` 中关闭 Git 文本换行转换；`codabench-submit-eval` 原样保留来源的 `* text=auto eol=lf`，本次 17 个源文件均为 UTF-8、LF。提交前应核验暂存区中技能文件的原始字节与清单一致，确保备份哈希可复核。

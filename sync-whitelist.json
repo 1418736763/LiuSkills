@@ -112,6 +112,101 @@
           "sha256": "d2446ec071bb4cfb33dd165450b21e0e4e8a598c1fddfde497c54f4c4a578a02"
         }
       ]
+    },
+    {
+      "name": "codabench-submit-eval",
+      "source_agent": "Codex",
+      "source_path": "C:/Users/86153/.skills-manager/skills/codabench-submit-eval",
+      "target_path": "codabench-submit-eval",
+      "file_count": 17,
+      "content_sha256": "d88ed6da25561250b613a8f6e3451be3f70c2d960346ce940c6ba09f6242146f",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size_bytes": 19,
+          "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+        },
+        {
+          "path": ".gitignore",
+          "size_bytes": 283,
+          "sha256": "e2cfc6e8ccd65683b1e4049f185337636b6ff9b12eb7a8b484a7528348557cdb"
+        },
+        {
+          "path": "README.md",
+          "size_bytes": 5459,
+          "sha256": "5c464fddc5735908f209810941ee5c76b492a4d127e8461e24e3f9d60038d97c"
+        },
+        {
+          "path": "SKILL.md",
+          "size_bytes": 9328,
+          "sha256": "8cf768cfe0c0e334e8dbb9db44c53175e887ce08f3cff4fb1354b84efbb49edf"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "size_bytes": 1099,
+          "sha256": "a9b72297b0f7fded041653c56ca7bf331ad1a8d6fff1b3f78f8c041c7ad724fc"
+        },
+        {
+          "path": "references/adding-dataset.md",
+          "size_bytes": 3958,
+          "sha256": "5c3b9988ec4f5b8d012fa84103ecc693b2b4e6b536f759383b0f9ff41acb7873"
+        },
+        {
+          "path": "references/browser-workflow.md",
+          "size_bytes": 16548,
+          "sha256": "a36b12787f1e8920dc4873584334cbd71cfa30ba5397b3ba65810ebfd1b47f1e"
+        },
+        {
+          "path": "references/dancetrack.md",
+          "size_bytes": 9050,
+          "sha256": "c523931dba08695a57e4eb54bdf5b2121d90dba873c729e87c660d39e3c6896e"
+        },
+        {
+          "path": "references/execution-workflow.md",
+          "size_bytes": 9658,
+          "sha256": "2d1ce1e5724bdc4ab036c50022a4446c06a84ef95d8509f394df647fbde84421"
+        },
+        {
+          "path": "references/ledger-format.md",
+          "size_bytes": 19050,
+          "sha256": "7b8b72d9e9b754b41ba82b381d8b9c0f14f9d248c03373d3e412c949163b3650"
+        },
+        {
+          "path": "references/mot17.md",
+          "size_bytes": 2926,
+          "sha256": "f3bfe1549c73f9aec18550c23f15e8c62641164ba9adfc28dbb35571b2fd33a9"
+        },
+        {
+          "path": "references/repeat-test.md",
+          "size_bytes": 4766,
+          "sha256": "2a698770fa9e5eaed42d3878c67d716ff4f14e9eff5250f2968a97a548f7c457"
+        },
+        {
+          "path": "references/sportsmot.md",
+          "size_bytes": 5579,
+          "sha256": "e111e10347c816fbca817b680b299870e89f494ef78df7af72fa95089e5ad3dc"
+        },
+        {
+          "path": "scripts/evaluation_ledger.py",
+          "size_bytes": 47729,
+          "sha256": "0ad35025fced6f2048b898fbb06770b4d9b3a2564608dde70f2f056b6615b994"
+        },
+        {
+          "path": "scripts/test_evaluation_ledger.py",
+          "size_bytes": 23943,
+          "sha256": "2471e0190bb9e37d0e4d5f0a2625fbb97031e57a6b5d21978129863dbadad66d"
+        },
+        {
+          "path": "scripts/test_unique_uploads.py",
+          "size_bytes": 10725,
+          "sha256": "7022904c8c1f60f078e32e90ef77a461ecf2d13c8168c63bf8f88e4092cafced"
+        },
+        {
+          "path": "scripts/test_upload_lifecycle.py",
+          "size_bytes": 15904,
+          "sha256": "86500a1530adf994bb608a721d92102445d0b23dc182fe490bde07c674e13db1"
+        }
+      ]
     }
   ]
 }

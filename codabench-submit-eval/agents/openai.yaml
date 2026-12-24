@@ -1,4 +1,4 @@
 interface:
   display_name: "Codabench 自动提交评估"
-  short_description: "按数据集核对并提交 Codabench 结果包、取分归档与续跑"
-  default_prompt: "使用 $codabench-submit-eval 按 DanceTrack、SportsMOT 或指定数据集的规则提交现有结果包，等待评测、保存完整记录，并在评估结束后关闭内置浏览器全部页面。"
+  short_description: "子 Agent 独立评估，直接说明简短进度，最终仅交付结果"
+  default_prompt: "使用 $codabench-submit-eval 评估给定测试包。主 Agent 只交付测试包且不干预。子 Agent 开始调用工具前和阶段变化时，必须用自然语言 commentary 直接向用户说明当前阶段、真实进展和下一步；持续工作或排队不超过60秒更新一次，不能只执行命令或用工具输出代替说明，不等待审批。final仅返回各包标识、完成状态和已验证评分，未完成附简短原因。DanceTrack首次填写凭据前先读评估账号.txt、排除总额度已满账号再选账号；后续新增提交和重新登录均重新筛选；任何阶段确认总额度已满均写回并回读验证，每日额度用尽不误标，仅本轮实际待处理旧编号可为取分登录已满账号。具体账号、凭据、编号、路径、日志、证据、账本和续跑信息仅内部保存；进度只说明阶段、包数及不含身份的状态摘要。"
