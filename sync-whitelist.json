@@ -119,7 +119,7 @@
       "source_path": "C:/Users/86153/.skills-manager/skills/codabench-submit-eval",
       "target_path": "codabench-submit-eval",
       "file_count": 17,
-      "content_sha256": "d88ed6da25561250b613a8f6e3451be3f70c2d960346ce940c6ba09f6242146f",
+      "content_sha256": "81c45c1fa437f72491fecee1eb0881660d43f96c8e8d82e5de48d0c00b9cf91f",
       "files": [
         {
           "path": ".gitattributes",
@@ -138,8 +138,8 @@
         },
         {
           "path": "SKILL.md",
-          "size_bytes": 9328,
-          "sha256": "8cf768cfe0c0e334e8dbb9db44c53175e887ce08f3cff4fb1354b84efbb49edf"
+          "size_bytes": 10182,
+          "sha256": "a7bef43a9cf4535496ad4cb56d68e2bc931e8ed2c5a39524db47da175ddb03b1"
         },
         {
           "path": "agents/openai.yaml",
@@ -153,18 +153,18 @@
         },
         {
           "path": "references/browser-workflow.md",
-          "size_bytes": 16548,
-          "sha256": "a36b12787f1e8920dc4873584334cbd71cfa30ba5397b3ba65810ebfd1b47f1e"
+          "size_bytes": 16919,
+          "sha256": "0e28d8124750e3d7fdc8de42c5b512dff03b87ef33b34d9eb3a37401c1ecacc9"
         },
         {
           "path": "references/dancetrack.md",
-          "size_bytes": 9050,
-          "sha256": "c523931dba08695a57e4eb54bdf5b2121d90dba873c729e87c660d39e3c6896e"
+          "size_bytes": 9321,
+          "sha256": "25c1faac42646f6445423d8f451a4699d9fa9efe0412462c6243dd2a0f8c1396"
         },
         {
           "path": "references/execution-workflow.md",
-          "size_bytes": 9658,
-          "sha256": "2d1ce1e5724bdc4ab036c50022a4446c06a84ef95d8509f394df647fbde84421"
+          "size_bytes": 9743,
+          "sha256": "609b5f950733e30c20a6eb0fbcf81503e4074de2c2df33dad7419f69914a155b"
         },
         {
           "path": "references/ledger-format.md",
