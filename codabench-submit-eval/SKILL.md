@@ -19,15 +19,23 @@ description: 使用浏览器直接提交 Codabench 测试包并返回成绩，�
 | profile | 仅核对当前账号，允许使用账号菜单退出。 |
 | DanceTrack、SportsMOT、MOT17、MOT20 | 仅当前任务对应比赛的提交页，可上传、查询、读取页内评分及通过原生控件下载评分文件。 |
 
-1. 在 ego-browser 的新空白页导入 guard.mjs 的 `protect`，先执行 `const g = await protect(page, 比赛键)`。整个受保护流程必须在同一轮脚本、同一标签页内完成。用 try/finally 在脚本结束前关闭该专用页，禁止留下无人监控的页面。不得接管用户已有页面。若需人工操作，先结束自动化，恢复时从新空白页重新初始化。
+1. 每个会话从专用空白页开始，由执行器先调用 `const g = await protect(page, 比赛键)`。整个受保护流程必须在同一轮脚本、同一标签页内完成。用 try/finally 在脚本结束前关闭该专用页，禁止留下无人监控的页面。不得接管用户已有页面。若需人工操作，先结束自动化，恢复时从新空白页重新初始化。
 2. 仅用 `await g.go(用途键)` 打开 login、profile 或当前比赛页，禁止直接 goto、刷新、前进后退、点击导航链接或打开新窗口。登录与退出只用 `await g.auth('login' 或 'logout', 唯一的按钮或退出链接 CSS 选择器)`。只允许该 POST 直接重定向至首页，返回 redirect-only 后直接用 g.go 离开。逐字符匹配完整地址，禁止省略片段或追加参数。禁止访问或读取任何比赛的 `#/pages-tab` 及其变体。
 3. 所有页内读写都用 `await g.step(当前用途键, () => page.snapshot())` 的形式包裹，每次只执行一个非导航动作。使用稳定选择器，避免依赖 CDP 调用后失效的快照编号。等待用 `await g.wait(毫秒数)` 处理暂停请求和路由变化。禁止并行操作或长时间阻塞事件处理。
 4. 页面自身加载资源、调用接口和原生上传下载可正常进行。禁止主动打开、读取或直接请求名单外的地址，包括嵌入页、下载链接和 API。禁止借脚本、其他工具、新标签或历史导航绕过检查。下载若变为页面导航，同样受限。
 5. 目标不明、初始化失败、拦截器异常或意外跳转时，立即停止整个任务，关闭专用页，不读内容、不重试、不降级。简报受阻原因并等待用户决定。仅在用户明确修改白名单后才可放行新增地址。
 
+## 浏览器选择
+
+不限定浏览器品牌或自动化工具。优先使用用户指定的兼容浏览器，未指定时任选可用的兼容环境。每个会话都必须支持现有 guard 的 CDP 请求拦截和事件监控。缺少必要能力或保护初始化失败时停止，禁止改用无拦截的操作方式。
+
+- 已有兼容页面时，使用原有 `withPage(fn)` 创建新空白页、执行 `await fn(page)`，在 `finally` 中关闭该页。
+- 使用 Playwright 管理 Chrome、Edge 或其他兼容的 Chromium 浏览器时，从 [browser.mjs](scripts/browser.mjs) 导入 `withBrowserContext`，给执行器传入 `withPage: withBrowserContext(context)`。由调用方提供获授权的浏览器上下文，适配器只创建和关闭本次专用页。
+- 其他工具可用 `withPage` 适配。页面需提供 `url`、`cdp`、`events`、`evaluate`、`snapshot`、`click`、`fill` 和 `setInputFiles`。按 [browser.mjs](scripts/browser.mjs) 的事件列表依序交付并清空已读事件，禁止丢弃重定向或路由变化。由 guard 独占导航放行决策。
+
 ## 固定执行入口
 
-使用 ego-browser 导入 [runner.mjs](scripts/runner.mjs) 的 run，不得另写上传流程。每次新任务生成一次 crypto.randomUUID() 作为 token，保留到全部结束。首次传 resume=false，恢复、换号、取分传同一 token 和 resume=true。禁止因错误改用新 token。每次保护会话都由 withPage 创建专用空白页，finally 关闭，重建时重新启用 guard。禁止接管用户页面。
+在 Node.js 中导入 [runner.mjs](scripts/runner.mjs) 的 `run`，通过 `withPage` 接入所选浏览器，不得另写上传流程。每次新任务生成一次 crypto.randomUUID() 作为 token，保留到全部结束。首次传 resume=false，恢复、换号、取分传同一 token 和 resume=true。禁止因错误改用新 token。重建会话时重新启用 guard。
 
 传入 competition、phase、files（绝对路径数组）、accountFile、metadata(job)（返回 method 和 speed）、withPage(fn)、report（脱敏进度）。仅明确指定次数时传 rounds。select(list) 仅筛选本次获授权且符合赛事规则的账号，按原顺序。仅在允许切号时继续 unavailable，已拒绝或不可用的账号本任务内跳过。DanceTrack 提供 markFull(key) 按参考写回，DanceTrack 和 SportsMOT 提供 readScore({g,p,key,row,job})，仅用 g.step 按参考提取全部指标，未齐返回 null。MOT17/20 内置取分。
 
