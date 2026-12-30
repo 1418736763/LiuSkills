@@ -118,8 +118,8 @@
       "source_agent": "Codex",
       "source_path": "C:/Users/86153/.skills-manager/skills/codabench-submit-eval",
       "target_path": "codabench-submit-eval",
-      "file_count": 26,
-      "content_sha256": "37357018e1bd9b844619f192344dfafe917d5f886239c48a60b8a0238842b7a6",
+      "file_count": 25,
+      "content_sha256": "334d05466204fa396d66b9912e09214328d73165c93533da8f1081abd1abf8de",
       "files": [
         {
           "path": ".gitattributes",
@@ -138,8 +138,8 @@
         },
         {
           "path": "SKILL.md",
-          "size_bytes": 7497,
-          "sha256": "f182f64646c0c7455c0fae5d2767015838479784a73be32fb5b01a03a9c57604"
+          "size_bytes": 6479,
+          "sha256": "f25d4b9a2cacaca8c9487818cf3884f7e6566d6412e961525d7b24a4c5f524ee"
         },
         {
           "path": "agents/openai.yaml",
@@ -195,11 +195,6 @@
           "path": "scripts/allowlist.mjs",
           "size_bytes": 1175,
           "sha256": "3ac27da3d8c4b019aa3f10f16b798d5aacd3eea362888f494734252053342073"
-        },
-        {
-          "path": "scripts/browser.mjs",
-          "size_bytes": 1457,
-          "sha256": "8e45b53ebdb4ca70a02c315a32124cbdbd721053a913a6e88f93243c0159613b"
         },
         {
           "path": "scripts/evaluation_ledger.py",
