@@ -13,7 +13,7 @@
 | `mot-innovation-loop` | Codex | `C:/Users/86153/.codex/skills/mot-innovation-loop` | `mot-innovation-loop` |
 | `codabench-submit-eval` | Codex | `C:/Users/86153/.skills-manager/skills/codabench-submit-eval` | `codabench-submit-eval` |
 
-当前白名单登记 6 项技能、共 29 个文件。每项技能的整体内容 SHA256：
+当前白名单登记 6 项技能、共 37 个文件。每项技能的整体内容 SHA256：
 
 | 技能名称 | 文件数 | 内容 SHA256 |
 | --- | --- | --- |
@@ -22,7 +22,7 @@
 | `banana-image` | 3 | `2c66d6813057e356302982e771faccc135c861276f2816431523181de39bd75a` |
 | `gpt-image` | 3 | `d1707753149778d2d0e4b90df82a02fe7ce1f8e5614554f6bc81628b499299f7` |
 | `mot-innovation-loop` | 2 | `c7e098b347471a837bb4258b52a71dc73bacc75ad1bfc716a04ebdd8ce5f5b63` |
-| `codabench-submit-eval` | 17 | `81c45c1fa437f72491fecee1eb0881660d43f96c8e8d82e5de48d0c00b9cf91f` |
+| `codabench-submit-eval` | 25 | `334d05466204fa396d66b9912e09214328d73165c93533da8f1081abd1abf8de` |
 
 逐文件 SHA256 和字节数记录在白名单的 `skills[].files`。同步按来源文件的原始字节复制，并保留目标独有文件及存在人工修改的原版本；冲突、排除项和未删除的旧备份应在同步报告中单独说明。本次新增的两个技能各排除 `scripts/__pycache__/generate.cpython-314.pyc`（Python 缓存），每项同步 `SKILL.md`、`agents/openai.yaml` 和 `scripts/generate.py`；没有链接、冲突或目标独有文件。
 
@@ -51,9 +51,11 @@
 
 ## Codabench 提交与评估
 
-`codabench-submit-eval` 是由 Skills Manager 管理的 Codex 技能，用于提交测试包、跟踪评估、验证评分并保存内部账本。主 Agent 只交测试包，评估子 Agent 使用 `gpt-6.1-sol`、`med` 独立执行且不再次委派；子 Agent 在首个工具前、阶段变化时用自然语言 `commentary` 直接说明进度，持续工作或排队不超过 60 秒更新一次，`final` 只交付每包结果。
+`codabench-submit-eval` 是由 Skills Manager 管理的 Codex 技能。用户指定的 `C:/Users/86153/.codex/skills/codabench-submit-eval` 是指向表中来源目录的 Junction，沿用同一来源登记和目标。当前入口由当前 Agent 直接执行，不调用子 Agent；按当前任务清单提交、跟踪并返回评分，开始和阶段变化时说明进度，持续工作或等待时每 60 秒内更新，最终按包或轮次返回标识、状态、实际评分及必要的简短原因。
 
-DanceTrack 首次填写登录凭据前先读取外置 `评估账号.txt` 并排除总额度已满账号；任意阶段页面确认总额度已满均须写回登记并回读验证，每日额度不可误标为总额度，真实待处理旧编号仍可继续取分。所有比赛的 `pages-tab` 禁止访问。本项同步 17 个必要文件，排除 4 个 Python 缓存文件；真实账号、凭据和评估产物不属于备份内容。
+当前实现使用 `scripts/runner.mjs` 固定入口，通过 `allowlist.mjs` 的 8 个完整地址及 `guard.mjs` 限制导航，禁止所有比赛的 `pages-tab`，拦截异常时停止任务。任务内按真实文件路径和轮次防重，恢复沿用同一 token 与临时状态，接收不明时只核对、不重传。DanceTrack 登录及新增上传前按账号原顺序筛选，跳过总额度已满账号；任何阶段确认总额度已满须写回并回读，每日额度不得误标，旧编号返回原账号取分。
+
+本项登记共 25 个文件：15 个当前源文件（含 8 份 `.mjs` 脚本与测试源码），另原样保留源已移除的 10 个历史备份文件。保留项为技能内 `README.md`、5 份旧参考文档和 4 份 Python 文件；完整相对路径见同步报告。历史内容不代表当前入口，旧链接或约束差异仅记录、不改写。当前来源未发现需排除的文件；账号、凭据、测试包、评估产物、日志、临时状态、缓存、依赖和 `.git` 不纳入备份。整体摘要包含当前源文件及保留历史文件。
 
 ## 哈希复算
 
@@ -87,4 +89,4 @@ for skill in registry["skills"]:
     print(skill["name"], overall)
 ```
 
-登记不包含每次运行的时间戳；来源、内容和登记均未变化时保持文件不动。原有白名单技能在根 `.gitattributes` 中关闭 Git 文本换行转换；`codabench-submit-eval` 原样保留来源的 `* text=auto eol=lf`，本次 17 个源文件均为 UTF-8、LF。提交前应核验暂存区中技能文件的原始字节与清单一致，确保备份哈希可复核。
+登记不包含每次运行的时间戳；来源、内容和登记均未变化时保持文件不动。原有白名单技能在根 `.gitattributes` 中关闭 Git 文本换行转换；`codabench-submit-eval` 原样保留来源的 `* text=auto eol=lf`，当前 15 个源文件均为 UTF-8、LF，另有 10 个原样保留的历史文件纳入本项清单。提交前应核验暂存区中技能文件的原始字节与清单一致，确保备份哈希可复核。

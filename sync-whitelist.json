@@ -118,8 +118,8 @@
       "source_agent": "Codex",
       "source_path": "C:/Users/86153/.skills-manager/skills/codabench-submit-eval",
       "target_path": "codabench-submit-eval",
-      "file_count": 17,
-      "content_sha256": "81c45c1fa437f72491fecee1eb0881660d43f96c8e8d82e5de48d0c00b9cf91f",
+      "file_count": 25,
+      "content_sha256": "334d05466204fa396d66b9912e09214328d73165c93533da8f1081abd1abf8de",
       "files": [
         {
           "path": ".gitattributes",
@@ -138,13 +138,13 @@
         },
         {
           "path": "SKILL.md",
-          "size_bytes": 10182,
-          "sha256": "a7bef43a9cf4535496ad4cb56d68e2bc931e8ed2c5a39524db47da175ddb03b1"
+          "size_bytes": 6479,
+          "sha256": "f25d4b9a2cacaca8c9487818cf3884f7e6566d6412e961525d7b24a4c5f524ee"
         },
         {
           "path": "agents/openai.yaml",
-          "size_bytes": 1099,
-          "sha256": "a9b72297b0f7fded041653c56ca7bf331ad1a8d6fff1b3f78f8c041c7ad724fc"
+          "size_bytes": 241,
+          "sha256": "7c952136f3cd4275003fffeb247c0168f1e490e3c76b90179ab1e8a98e8939b1"
         },
         {
           "path": "references/adding-dataset.md",
@@ -158,8 +158,8 @@
         },
         {
           "path": "references/dancetrack.md",
-          "size_bytes": 9321,
-          "sha256": "25c1faac42646f6445423d8f451a4699d9fa9efe0412462c6243dd2a0f8c1396"
+          "size_bytes": 785,
+          "sha256": "e58c969dc1b6c965b44319c109e2f215c74a5b739a8e611d569552ed4fcb38b1"
         },
         {
           "path": "references/execution-workflow.md",
@@ -173,8 +173,8 @@
         },
         {
           "path": "references/mot17.md",
-          "size_bytes": 2926,
-          "sha256": "f3bfe1549c73f9aec18550c23f15e8c62641164ba9adfc28dbb35571b2fd33a9"
+          "size_bytes": 456,
+          "sha256": "9ed0ae9f71e2d258d102b5412c5e9f845bfd97534bbbd16b2aa5bea8b385f8ba"
         },
         {
           "path": "references/repeat-test.md",
@@ -183,13 +183,53 @@
         },
         {
           "path": "references/sportsmot.md",
-          "size_bytes": 5579,
-          "sha256": "e111e10347c816fbca817b680b299870e89f494ef78df7af72fa95089e5ad3dc"
+          "size_bytes": 399,
+          "sha256": "fa40abfd1e3692a1654792edeb9a306772c3695a097abf734b2efe6ae83381b0"
+        },
+        {
+          "path": "scripts/account.mjs",
+          "size_bytes": 3354,
+          "sha256": "334ae308c4f998b49468fa03ade2f6f6d4f776194f0ba6f1ce2e8be455e784c7"
+        },
+        {
+          "path": "scripts/allowlist.mjs",
+          "size_bytes": 1175,
+          "sha256": "3ac27da3d8c4b019aa3f10f16b798d5aacd3eea362888f494734252053342073"
         },
         {
           "path": "scripts/evaluation_ledger.py",
           "size_bytes": 47729,
           "sha256": "0ad35025fced6f2048b898fbb06770b4d9b3a2564608dde70f2f056b6615b994"
+        },
+        {
+          "path": "scripts/guard.mjs",
+          "size_bytes": 6260,
+          "sha256": "7445d52304041ce9169e7267061a135e62a07f47361df7df7136e4d1c38adb9d"
+        },
+        {
+          "path": "scripts/monitor.mjs",
+          "size_bytes": 1153,
+          "sha256": "d4a0939b93977762222e277269eb0b1784ecdd9504d45e94fc5fdb485b871929"
+        },
+        {
+          "path": "scripts/recovery.mjs",
+          "size_bytes": 457,
+          "sha256": "75f93ba5fa2f0857c142944ca2fd762607165c86cc7e8c11fde8215a4275fff8"
+        },
+        {
+          "path": "scripts/runner.mjs",
+          "size_bytes": 3821,
+          "sha256": "f3284f8a9874c65eeba09c2965696e9001cc5ceba693c4b44c667fd72f901754"
+        },
+        {
+          "path": "scripts/submit.mjs",
+          "size_bytes": 2243,
+          "sha256": "f701b8e4d20b055f6a2d1af16968691872f9cb14234f3a033d941a4f66c0e78c"
+        },
+        {
+          "path": "scripts/test.mjs",
+          "size_bytes": 1658,
+          "sha256": "7178a0e880df66357f4fe1da7dd3f5e3c340b82335e1559301243f6c366a7d80"
         },
         {
           "path": "scripts/test_evaluation_ledger.py",
