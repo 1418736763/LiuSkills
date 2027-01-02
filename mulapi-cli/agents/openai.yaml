@@ -1,0 +1,3 @@
+interface:
+  display_name: "MulAPI 看板 CLI"
+  short_description: "用本机 CLI 巡检 MulAPI 看板、管理监控配置和操作窗口"

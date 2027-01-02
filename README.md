@@ -12,8 +12,9 @@
 | `gpt-image` | Codex | `C:/Users/86153/.codex/skills/gpt-image` | `gpt-image` |
 | `mot-innovation-loop` | Codex | `C:/Users/86153/.codex/skills/mot-innovation-loop` | `mot-innovation-loop` |
 | `codabench-submit-eval` | Codex | `C:/Users/86153/.skills-manager/skills/codabench-submit-eval` | `codabench-submit-eval` |
+| `mulapi-cli` | Codex | `C:/Users/86153/.codex/skills/mulapi-cli` | `mulapi-cli` |
 
-当前白名单登记 6 项技能、共 37 个文件。每项技能的整体内容 SHA256：
+当前白名单登记 7 项技能、共 40 个文件。每项技能的整体内容 SHA256：
 
 | 技能名称 | 文件数 | 内容 SHA256 |
 | --- | --- | --- |
@@ -23,6 +24,7 @@
 | `gpt-image` | 3 | `d1707753149778d2d0e4b90df82a02fe7ce1f8e5614554f6bc81628b499299f7` |
 | `mot-innovation-loop` | 2 | `c7e098b347471a837bb4258b52a71dc73bacc75ad1bfc716a04ebdd8ce5f5b63` |
 | `codabench-submit-eval` | 25 | `334d05466204fa396d66b9912e09214328d73165c93533da8f1081abd1abf8de` |
+| `mulapi-cli` | 3 | `8882caa5204125027080d6809f87461761ef252532228e0bf575e97195272379` |
 
 逐文件 SHA256 和字节数记录在白名单的 `skills[].files`。同步按来源文件的原始字节复制，并保留目标独有文件及存在人工修改的原版本；冲突、排除项和未删除的旧备份应在同步报告中单独说明。本次新增的两个技能各排除 `scripts/__pycache__/generate.cpython-314.pyc`（Python 缓存），每项同步 `SKILL.md`、`agents/openai.yaml` 和 `scripts/generate.py`；没有链接、冲突或目标独有文件。
 

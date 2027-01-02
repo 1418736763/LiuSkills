@@ -247,6 +247,31 @@
           "sha256": "86500a1530adf994bb608a721d92102445d0b23dc182fe490bde07c674e13db1"
         }
       ]
+    },
+    {
+      "name": "mulapi-cli",
+      "source_agent": "Codex",
+      "source_path": "C:/Users/86153/.codex/skills/mulapi-cli",
+      "target_path": "mulapi-cli",
+      "file_count": 3,
+      "content_sha256": "8882caa5204125027080d6809f87461761ef252532228e0bf575e97195272379",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size_bytes": 6757,
+          "sha256": "92005eee465e915941e9004e2787adb3c6667b8a81a8c269050ac9b1d081a1f4"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "size_bytes": 144,
+          "sha256": "468cb7270e909229d991706e993b3c2aeae016ccedcb6d81b8ee3810043d57a9"
+        },
+        {
+          "path": "scripts/mulapi.py",
+          "size_bytes": 4077,
+          "sha256": "5ae5782bf3e87b4523f996ad8e8f773435a9f8540777089ea1b54d833ca896d9"
+        }
+      ]
     }
   ]
 }
